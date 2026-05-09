@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Jaya Priya! 🎂</title>
+    <meta name="description" content="A special birthday quest for the most amazing bestie">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Pacifico&family=Orbitron:wght@400;700;900&family=Quicksand:wght@400;500;600;700&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app" id="app">
+
+        <!-- ======================== SLIDE 1: COUNTDOWN ======================== -->
+        <section class="slide slide--active" id="slide-1" data-bg="countdown">
+            <div class="slide__content">
+                <div class="sparkles"></div>
+                <p class="countdown-label">✨ Something special is coming... ✨</p>
+                <div class="countdown" id="countdown">
+                    <div class="countdown__unit">
+                        <span class="countdown__number" id="cd-days">00</span>
+                        <span class="countdown__text">DAYS</span>
+                    </div>
+                    <span class="countdown__sep">:</span>
+                    <div class="countdown__unit">
+                        <span class="countdown__number" id="cd-hours">00</span>
+                        <span class="countdown__text">HRS</span>
+                    </div>
+                    <span class="countdown__sep">:</span>
+                    <div class="countdown__unit">
+                        <span class="countdown__number" id="cd-mins">00</span>
+                        <span class="countdown__text">MIN</span>
+                    </div>
+                    <span class="countdown__sep">:</span>
+                    <div class="countdown__unit">
+                        <span class="countdown__number" id="cd-secs">00</span>
+                        <span class="countdown__text">SEC</span>
+                    </div>
+                </div>
+                <p class="countdown-for">until Jaya Priya's birthday! 🎂</p>
+                <button class="btn btn--primary" id="btn-start" onclick="goToSlide(2)">
+                    Let the Quest Begin →
+                </button>
+            </div>
+        </section>
+
+        <!-- ======================== SLIDE 2: GREETING ======================== -->
+        <section class="slide" id="slide-2" data-bg="greeting">
+            <div class="slide__content">
+                <div class="floating-emojis" id="emojis-2"></div>
+                <h1 class="greeting-title">Happy Birthday<br>Bestie!</h1>
+                <div class="greeting-emoji-burst">🎉🎈🥳🎊</div>
+                <div class="gif-frame">
+                    <img src="https://media1.tenor.com/m/aPpril_O9wUAAAAC/hbd-happy-birthday.gif"
+                        alt="Milk and Mocha celebrating" class="gif-img"
+                        onerror="this.parentElement.innerHTML='<div class=gif-fallback>🧸🐻 Celebrating! 🎉</div>'">
+                </div>
+                <p class="greeting-sub">Today is ALL about YOU! 💖</p>
+                <button class="btn btn--primary" onclick="goToSlide(3)">
+                    Ready for a surprise? →
+                </button>
+            </div>
+        </section>
+
+        <!-- ======================== SLIDE 3: THE GATE ======================== -->
+        <section class="slide" id="slide-3" data-bg="gate">
+            <div class="slide__content">
+                <div class="gif-frame gif-frame--lg">
+                    <img src="https://media1.tenor.com/m/e2ZILKKbZIkAAAAC/peach-goma.gif" alt="Peach and Goma"
+                        class="gif-img" onerror="this.parentElement.innerHTML='<div class=gif-fallback>🐻🐱</div>'">
+                </div>
+                <h2 class="gate-title">Are you ready for<br>your surprise?</h2>
+                <div class="gate-buttons">
+                    <button class="btn btn--yes" id="btn-yes" onclick="handleYes()">YES! 🎉</button>
+                    <button class="btn btn--no" id="btn-no" onclick="handleNo()">NO 😤</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== HOW DARE YOU OVERLAY ======================== -->
+        <div class="dare-overlay" id="dare-overlay">
+            <div class="dare-content">
+                <div class="dare-text" id="dare-text">HOW DARE YOU!</div>
+                <div class="gif-frame gif-frame--lg">
+                    <img src="https://media1.tenor.com/m/NOEvcJHENAsAAAAC/evil-lol.gif" alt="Angry Bunny"
+                        class="gif-img" onerror="this.parentElement.innerHTML='<div class=gif-fallback>🐰🔪😤</div>'">
+                </div>
+                <p class="dare-sub">You WILL celebrate! No choice! 😠</p>
+                <button class="btn btn--tryagain" onclick="handleTryAgain()">TRY AGAIN 🔄</button>
+            </div>
+        </div>
+
+        <!-- ======================== QUIZ GATE (for Letter) ======================== -->
+        <div class="quiz-overlay" id="quiz-overlay">
+            <div class="quiz-content">
+                <button class="btn btn--back quiz-back" onclick="closeQuiz()">← Back to Gifts</button>
+                <h2 class="quiz-header">🔐 Not so fast!</h2>
+                <p class="quiz-sub">You gotta answer MY questions first to read the letter 😤</p>
+                <div class="quiz-progress" id="quiz-progress">
+                    <span class="quiz-dot quiz-dot--active"></span>
+                    <span class="quiz-dot"></span>
+                    <span class="quiz-dot"></span>
+                    <span class="quiz-dot"></span>
+                </div>
+                <div class="quiz-card" id="quiz-card">
+                    <p class="quiz-question" id="quiz-question"></p>
+                    <div class="quiz-options" id="quiz-options"></div>
+                </div>
+                <p class="quiz-feedback" id="quiz-feedback"></p>
+            </div>
+        </div>
+
+        <!-- ======================== SLIDE 4: GIFT BOXES (HUB) ======================== -->
+        <section class="slide" id="slide-4" data-bg="gifts">
+            <div class="slide__content">
+                <h2 class="gifts-title">Pick a gift! 🎁</h2>
+                <p class="gifts-sub">Each one hides something special 😉</p>
+                <div class="gifts-grid">
+                    <div class="gift-box" data-dest="5" onclick="handleGift(this)">
+                        <div class="gift-lid"></div>
+                        <div class="gift-body"></div>
+                        <div class="gift-ribbon-v"></div>
+                        <div class="gift-ribbon-h"></div>
+                        <div class="gift-bow"></div>
+                        <span class="gift-label">🎂</span>
+                    </div>
+                    <div class="gift-box" data-dest="8" onclick="handleGift(this)">
+                        <div class="gift-lid"></div>
+                        <div class="gift-body"></div>
+                        <div class="gift-ribbon-v"></div>
+                        <div class="gift-ribbon-h"></div>
+                        <div class="gift-bow"></div>
+                        <span class="gift-label">💕</span>
+                    </div>
+                    <div class="gift-box" data-dest="7" onclick="handleGift(this)">
+                        <div class="gift-lid"></div>
+                        <div class="gift-body"></div>
+                        <div class="gift-ribbon-v"></div>
+                        <div class="gift-ribbon-h"></div>
+                        <div class="gift-bow"></div>
+                        <span class="gift-label">📸</span>
+                    </div>
+                    <div class="gift-box" data-dest="6" onclick="handleGift(this)">
+                        <div class="gift-lid"></div>
+                        <div class="gift-body"></div>
+                        <div class="gift-ribbon-v"></div>
+                        <div class="gift-ribbon-h"></div>
+                        <div class="gift-bow"></div>
+                        <span class="gift-label">💌</span>
+                    </div>
+                </div>
+                <!-- Shows after all gifts opened -->
+                <button class="btn btn--primary btn--final-hidden" id="btn-final" onclick="goToSlide(9)">
+                    One last thing... 💖
+                </button>
+            </div>
+        </section>
+
+        <!-- ======================== SLIDE 5: BIRTHDAY CAKE ======================== -->
+        <section class="slide" id="slide-5" data-bg="cake">
+            <div class="slide__content">
+                <button class="btn btn--back" onclick="goToSlide(4)">← Back to Gifts</button>
+                <h2 class="cake-title">Make a wish! ✨</h2>
+                <p class="cake-sub">Here's your virtual cake. It's calorie-free but full of love.</p>
+                <div class="cake-scene">
+                    <div class="cake">
+                        <div class="candles">
+                            <div class="candle">
+                                <div class="flame"></div>
+                            </div>
+                            <div class="candle">
+                                <div class="flame"></div>
+                            </div>
+                            <div class="candle">
+                                <div class="flame"></div>
+                            </div>
+                            <div class="candle">
+                                <div class="flame"></div>
+                            </div>
+                            <div class="candle">
+                                <div class="flame"></div>
+                            </div>
+                        </div>
+                        <div class="cake-layer cake-top-layer"></div>
+                        <div class="cake-drip"></div>
+                        <div class="cake-layer cake-mid-layer"></div>
+                        <div class="cake-layer cake-bot-layer"></div>
+                        <div class="cake-plate"></div>
+                    </div>
+                </div>
+                <button class="btn btn--blow" id="btn-blow" onclick="handleBlow()">💨 BLOW!</button>
+                <p class="cake-wish-text" id="cake-wish-text"></p>
+            </div>
+        </section>
+
+        <!-- ======================== SLIDE 6: LETTER ======================== -->
+        <section class="slide" id="slide-6" data-bg="letter">
+            <div class="slide__content slide__content--scroll">
+                <button class="btn btn--back btn--back-dark" onclick="goToSlide(4)">← Back to Gifts</button>
+                <h2 class="letter-title">A Letter For You 💌</h2>
+                <div class="burnt-paper">
+                    <div class="burnt-paper__inner">
+                        <h3 class="burnt-letter__head">Dear Jaya Priya,</h3>
+                        <p class="burnt-letter__body">
+                            Happy Birthday to the most incredible person I know! 🎂✨
+                            <br><br>
+                            Where do I even begin? I didn't even write half of what I wanted to tell you on that t-shirt. You made my college life — 3rd and final year — the most memorable, and I'm eternally grateful for that. 💛 You may call it cringe but you better read this ALL. If you don't, I'm gonna kill you dumbass. 😤💀
+                            <br><br>
+                            I forgot how we started talking but somehow we talked every day and became besties. 2nd year been a hell for me — I never told you this but I almost dropped out of college, had suicidal thoughts, thought about leaving home and never coming back. 😔 It got a little better in 3rd year 1st sem, and after becoming friends with you and Isha — that's the best decision I've ever made I guess. And you treated me like a human when everyone else talked behind my back. 🥺
+                            <br><br>
+                            You kept me motivated, of course Isha too, just by scolding me daily 😂. You motivated me, mentored me, believed in me when I couldn't believe in myself. It would've been hell if I didn't talk to you. When I came to know the real faces of my so-called "friends," you were there for me and consoled me. 💕
+                            <br><br>
+                            You are my sunshine and I always admired you ☀️. Never lose that smile of yours, whatever happens. You know a lot more than me — you taught me a lot and I learned a lot from you. 📚
+                            <br><br>
+                            You may call this waste of effort, cringe, or whatever you want — but I'm doing this because I want to do it. That's what Luffy would do. 🏴‍☠️ That day you told me I'm your bestfriend and you won't be like those other so-called friends — I cried when I heard that. 😭 That's the reason I'm putting in all these efforts for you, and you're too blind to see it.
+                            <br><br>
+                            You sent me "everything will be alright dear" on Insta for a depression reel I liked, and that's why I send messages for the depression reels you repost — even though you scold me a lot 😤. I'll keep doing the same in the future even if you scold me. And when you send me a friendship reel, I watch it like 10 times because you're the only one who sends those to me. Not even Isha sends me those for months. 🥹
+                            <br><br>
+                            I told you things I don't even share with my family. Don't know why, but I did. 🤷‍♂️💙
+                            <br><br>
+                            Those audio messages you sent me made me really really happy — I listened to them like 50 times now 😂❤️. I'm attaching them here for you to listen 👇
+                        </p>
+                        <div style="margin:16px 0; width:100%;">
+                            <p style="font-family:'Dancing Script',cursive; font-size:1rem; color:#5a3a10; margin-bottom:8px;">🎧 Your voice note #1:</p>
+                            <audio controls style="width:100%; border-radius:8px;">
+                                <source src="photos/instagram_voice_message_03_Apr_2026_15-42-40.mp4" type="audio/mp4">
+                            </audio>
+                            <p style="font-family:'Dancing Script',cursive; font-size:1rem; color:#5a3a10; margin:12px 0 8px;">🎧 Your voice note #2:</p>
+                            <audio controls style="width:100%; border-radius:8px;">
+                                <source src="photos/instagram_voice_message_03_Apr_2026_15-44-14.mp4" type="audio/mp4">
+                            </audio>
+                        </div>
+                        <p class="burnt-letter__body">
+                            I want to see you achieve all the things you want and I'll be cheering you on everything you do 📣💪. And don't you dare become a stranger — you're stuck with me, you got no choice. And I'll be annoying you as much as I can. 😈
+                            <br><br>
+                            I got a lot of insecurities and that's why I fight with you on silly things — and that's what you call toxic. I'll try to change my behaviour, I promise. 🤝
+                            <br><br>
+                            You know how Luffy and Nami are in One Piece? 🏴‍☠️ Luffy trusts Nami with his life — he gave her his most prized treasure, his straw hat, when she was at her lowest. He fought her battles like they were his own. And Nami? She's always the one keeping him grounded, guiding him, believing in his dream even when the world doesn't. They're two sides of the same coin — chaotic and sensible, reckless and careful — but together they just work. That's the kind of friendship I want us to have. Always having each other's back, no matter what sea we're sailing through. ⛵💛
+                            <br><br>
+                            If you ever want any help from me, just give me a call — I'll be there. Always. 📞
+                            <br><br>
+                            Unna nalla pathuko 🥺. Ineme epo paka mudiyumo therila — nee enga irupayo, na enga irupano therila. Apdi rendu perum Chennai la iruntha, atleast monthly once meet pannuvom. Nee varalana kuda na vandhuduven, so make time sariya di venna mavale! 😤❤️
+                            <br><br>
+                            I wanted to give this physically in a letter like those reels (nee kudukalam ennoda bday ku 😉) but unake theriyum vitla epdi nu, athan ipdi onnu pannen. And you can give feedback for this directly to me! 😂
+                            <br><br>
+                            And again — Happy Birthday di kullachi! 🎉🎂 Be happy, stay strong, don't overthink, and the day is yours. BE HAPPY. 💖
+                            <br><br>
+                            With lots of love,<br>
+                            <em class="burnt-letter__sign">By your #1 fan forever — Yogesh ♥</em>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== SLIDE 7: PHOTO GALLERY ======================== -->
+        <section class="slide" id="slide-7" data-bg="photos">
+            <div class="slide__content slide__content--scroll">
+                <button class="btn btn--back" onclick="goToSlide(4)">← Back to Gifts</button>
+                <h2 class="photos-title">Our Memories 📸</h2>
+                <div class="polaroid-gallery">
+                    <div class="polaroid" style="--rot:-3deg" onclick="openLightbox(this)">
+                        <div class="polaroid__img"><img src="photos/img1.jpg" alt="Our first ever photo together"></div>
+                        <p class="polaroid__cap">The first ever photo we took 📸❤️</p>
+                    </div>
+                    <div class="polaroid" style="--rot:2deg" onclick="openLightbox(this)">
+                        <div class="polaroid__img"><img src="photos/lastyrbday.jpg" alt="Last year birthday"></div>
+                        <p class="polaroid__cap">Last year's birthday 🎂🥳</p>
+                    </div>
+                    <div class="polaroid" style="--rot:-1.5deg" onclick="openLightbox(this)">
+                        <div class="polaroid__img"><img src="photos/Screenshot_20250817_223926.jpg" alt="Memory"></div>
+                        <p class="polaroid__cap">Us being us 😄</p>
+                    </div>
+                    <div class="polaroid" style="--rot:3deg" onclick="openLightbox(this)">
+                        <div class="polaroid__img"><img src="photos/IMG_20251029_151641.jpg" alt="Memory"></div>
+                        <p class="polaroid__cap">Making memories 💕</p>
+                    </div>
+                    <div class="polaroid" style="--rot:-2deg" onclick="openLightbox(this)">
+                        <div class="polaroid__img"><img src="photos/IMG_20251029_151643.jpg" alt="Memory"></div>
+                        <p class="polaroid__cap">Forever & always 🌟</p>
+                    </div>
+                    <div class="polaroid" style="--rot:1.5deg" onclick="openLightbox(this)">
+                        <div class="polaroid__img"><img src="photos/IMG-20260214-WA0002.jpg" alt="Memory"></div>
+                        <p class="polaroid__cap">My favorite person 🥰</p>
+                    </div>
+                    <div class="polaroid" style="--rot:-2.5deg" onclick="openLightbox(this)">
+                        <div class="polaroid__img"><img src="photos/IMG-20260214-WA0003.jpg" alt="Memory"></div>
+                        <p class="polaroid__cap">Best moments ✨</p>
+                    </div>
+                    <div class="polaroid" style="--rot:2.5deg" onclick="openLightbox(this)">
+                        <div class="polaroid__img"><img src="photos/IMG_20260328_163111.jpg" alt="Memory"></div>
+                        <p class="polaroid__cap">Can't stop smiling 😁</p>
+                    </div>
+                    <div class="polaroid" style="--rot:-1deg" onclick="openLightbox(this)">
+                        <div class="polaroid__img"><img src="photos/IMG_20260328_163135.jpg" alt="Memory"></div>
+                        <p class="polaroid__cap">Good times only 😊</p>
+                    </div>
+                    <div class="polaroid" style="--rot:1deg" onclick="openLightbox(this)">
+                        <div class="polaroid__img"><img src="photos/InCollage_20260418_215640777.jpg" alt="Collage">
+                        </div>
+                        <p class="polaroid__cap">A collage of us 💖</p>
+                    </div>
+                    <div class="polaroid" style="--rot:-3.5deg" onclick="openLightbox(this)">
+                        <div class="polaroid__img"><img src="photos/IMG_20260429_134726.jpg" alt="Memory"></div>
+                        <p class="polaroid__cap">Living our best life 🎉</p>
+                    </div>
+                    <div class="polaroid" style="--rot:2deg" onclick="openLightbox(this)">
+                        <div class="polaroid__img"><img src="photos/IMG_20260429_134731.jpg" alt="Memory"></div>
+                        <p class="polaroid__cap">Every moment counts 💗</p>
+                    </div>
+                    <div class="polaroid" style="--rot:-1.5deg" onclick="openLightbox(this)">
+                        <div class="polaroid__img"><img src="photos/IMG_20260501_201656 (2).jpg" alt="Memory"></div>
+                        <p class="polaroid__cap">To many more! 🥂</p>
+                    </div>
+                    <div class="polaroid" style="--rot:0deg" onclick="openLightbox(this)">
+                        <div class="polaroid__img"><img src="photos/last img.jpg" alt="Last day of college"></div>
+                        <p class="polaroid__cap">Last day of our college 🎓💕</p>
+                    </div>
+                </div>
+                <p class="gallery-note">There's way too many memories to fit here... 💕<br>but trust me, every single
+                    one is special. 🥹</p>
+            </div>
+        </section>
+
+        <!-- ======================== SLIDE 8: MOMENTS TIMELINE ======================== -->
+        <section class="slide" id="slide-8" data-bg="moments">
+            <div class="slide__content slide__content--scroll">
+                <button class="btn btn--back" onclick="goToSlide(4)">← Back to Gifts</button>
+                <h2 class="moments-title">Our Moments 💕</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <h3 class="timeline-card__title">How We Met 🎬</h3>
+                            <p class="timeline-card__text">
+                                Honestly? I don't even know how we met or how we got THIS close. 😂 But I DO remember us
+                                standing in the veranda outside the HOD room, just casually talking about movies. And
+                                THEN... you dropped the bombshell that you've watched a LOT of movies with... let's just
+                                say ✨spicy content✨. 🫣🔥
+                                <br><br>
+                                That was the EXACT moment I knew — yep, this one's gonna be my bestfriend. No doubt.
+                                Zero hesitation. Certified soulmate energy. 💀💕
+                            </p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <h3 class="timeline-card__title">Most Unforgettable Day 😭💖</h3>
+                            <p class="timeline-card__text">
+                                The day you told me I'm your bestfriend. I literally CRIED. 😭😭😭 Like actual tears.
+                                (Yes, I already mentioned it on the t-shirt too.)
+                                <br><br>
+                                And then we went for the Zoho walk-in together like the absolute POWER DUO we are. 💪🔥
+                                That whole day was just... everything. One of those days I'll never, ever forget. 🥹✨
+                            </p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <h3 class="timeline-card__title">You Helped Me More Than You Know 🫶</h3>
+                            <p class="timeline-card__text">
+                                A LOT. Like A LOT A LOT A LOT. 😩💕 You helped me just by talking to me every single
+                                day. You don't even realize it, but you are literally my unpaid therapist 🛋️, my mentor
+                                📚, my motivator 💪, my hype person 📣, and probably my entire emotional support system.
+                                <br><br>
+                                I owe you more than I could ever repay. You kept me sane, you kept me going, and you
+                                never once made me feel like I was too much. You're genuinely one of the best humans to
+                                ever exist. Period. 🥺❤️
+                            </p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <h3 class="timeline-card__title">Promise For The Future 🤞✨</h3>
+                            <p class="timeline-card__text">
+                                Promise me ONE thing — just one. 🥺
+                                <br><br>
+                                That you'll be my bestfriend FOREVER. No matter where life takes us, no matter how busy
+                                we get, no matter what happens — you will NEVER become a stranger. 🚫👻
+                                <br><br>
+                                I refuse to lose you. You're stuck with me. This is non-negotiable. Forever and always,
+                                bestie. Deal? 🤝💖🔒
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== SLIDE 9: THE LOVE (FINAL) ======================== -->
+        <section class="slide" id="slide-9" data-bg="love">
+            <div class="slide__content slide__content--scroll">
+                <div class="floating-emojis" id="emojis-9"></div>
+                <h1 class="love-title">You're stuck with<br>me forever! 🤝💖</h1>
+                <div class="gif-frame gif-frame--lg">
+                    <img src="https://media1.tenor.com/m/Zf76N-lC978AAAAC/tkthao219-bunny.gif" alt="Your #1 Fan"
+                        class="gif-img" onerror="this.parentElement.innerHTML='<div class=gif-fallback>🐰❤️📢</div>'">
+                </div>
+                <div class="fan-sign">
+                    <p class="fan-sign__top">I'M YOUR</p>
+                    <h2 class="fan-sign__num">#1 FAN</h2>
+                    <p class="fan-sign__bot">FOREVER & ALWAYS</p>
+                </div>
+                <div class="love-footer">
+                    <p class="love-footer__main">Happy Birthday, Jaya Priya! 🎂🎈🎉</p>
+                    <p class="love-footer__sub">Made with all my ❤️</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- LIGHTBOX OVERLAY -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <button class="lightbox__close" onclick="closeLightbox()">&times;</button>
+        <img class="lightbox__img" id="lightbox-img" src="" alt="Photo">
+        <p class="lightbox__cap" id="lightbox-cap"></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
